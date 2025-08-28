@@ -5,20 +5,30 @@ Simple Laravel starter that supports **email/password (Breeze)** plus **Google**
 ---
 
 ## Features
-- ✅ Laravel auth scaffolding via **Breeze (Blade)**
-- ✅ **Google OAuth** (profile, email, tokens, scopes)
-- ✅ **GitHub OAuth** (id, nickname, avatar, token)
-- ✅ Persists provider-specific data in separate tables: `google_users` and `github_users`
-- ✅ Clean route structure; easy to move into controllers later
+
+-   ✅ Laravel auth scaffolding via **Breeze (Blade)**
+-   ✅ **Google OAuth** (profile, email, tokens, scopes)
+-   ✅ **GitHub OAuth** (id, nickname, avatar, token)
+-   ✅ Persists provider-specific data in separate tables: `google_users` and `github_users`
+-   ✅ Clean route structure; easy to move into controllers later
 
 ---
 
 ## Tech Stack & Requirements
-- **PHP** ≥ 8.1
-- **Laravel** 10/11
-- **MySQL** 5.7+/8 (MariaDB works)
-- **Composer**
-- **Node.js** ≥ 18 (for Breeze assets)
+
+-   **PHP** ≥ 8.1
+-   **Laravel** 10/11
+-   **MySQL** 5.7+/8 (MariaDB works)
+-   **Composer**
+-   **Node.js** ≥ 18 (for Breeze assets)
+
+---
+
+## Demo Screenshots
+
+![Screenshot 1](demo_images/Screenshot%202025-08-28%20173525.png)
+![Screenshot 2](demo_images/Screenshot%202025-08-28%20173618.png)
+![Screenshot 3](demo_images/Screenshot%202025-08-28%20173643.png)
 
 ---
 
@@ -61,6 +71,7 @@ php artisan serve
 ## Configuration
 
 ### 1) `.env`
+
 Set your app URL and DB credentials:
 
 ```env
@@ -110,14 +121,16 @@ GITHUB_REDIRECT=http://127.0.0.1:8000/auth/github/callback
 ## OAuth Apps (Provider Setup)
 
 ### Google
+
 1. Go to **Google Cloud Console → APIs & Services → Credentials**
-2. Create **OAuth 2.0 Client ID** (Application type: *Web application*)
+2. Create **OAuth 2.0 Client ID** (Application type: _Web application_)
 3. **Authorized redirect URI**: `http://127.0.0.1:8000/auth/google/callback`
 4. Copy **Client ID** and **Client Secret** into `.env`
 
 > On localhost, you may use `http://localhost:8000/auth/google/callback` if serving via `php artisan serve`.
 
 ### GitHub
+
 1. Go to **GitHub → Settings → Developer settings → OAuth Apps**
 2. **Register a new application**
 3. **Homepage URL**: `http://127.0.0.1:8000`
@@ -127,6 +140,7 @@ GITHUB_REDIRECT=http://127.0.0.1:8000/auth/github/callback
 ---
 
 ## How to Use
+
 1. Visit `/login` and use Breeze’s email/password **or** click **Login with Google** / **Login with GitHub**.
 2. After a successful OAuth flow you’ll be redirected to `/dashboard`.
 3. Provider data is available via relations, e.g. `Auth::user()->googleData`.
@@ -134,6 +148,7 @@ GITHUB_REDIRECT=http://127.0.0.1:8000/auth/github/callback
 ---
 
 ## Optional: Request a Google Refresh Token
+
 By default you may not receive a `refreshToken`. Request offline access:
 
 ```php
@@ -148,14 +163,16 @@ return Socialite::driver('google')
 ---
 
 ## Troubleshooting
-- **redirect_uri_mismatch**: Ensure the callback URL **exactly** matches in your provider settings and `.env`.
-- **Invalid state**: On localhost, consider using `->stateless()` (already applied). Prefer HTTPS in production.
-- **403 disallowed_useragent (Google)**: Do not try OAuth inside embedded browsers; use a real system browser.
-- **Email is null (GitHub)**: Some accounts hide email; fall back to `nickname` and consider asking user to add an email.
+
+-   **redirect_uri_mismatch**: Ensure the callback URL **exactly** matches in your provider settings and `.env`.
+-   **Invalid state**: On localhost, consider using `->stateless()` (already applied). Prefer HTTPS in production.
+-   **403 disallowed_useragent (Google)**: Do not try OAuth inside embedded browsers; use a real system browser.
+-   **Email is null (GitHub)**: Some accounts hide email; fall back to `nickname` and consider asking user to add an email.
 
 ---
 
 ## Project Structure (key files)
+
 ```
 laravel-g-oauth/
 ├─ app/
@@ -175,6 +192,7 @@ laravel-g-oauth/
 ---
 
 ## License (MIT)
+
 ```
 MIT License
 
@@ -202,13 +220,15 @@ SOFTWARE.
 ---
 
 ## Contributing
+
 PRs and issues are welcome. Please follow PSR-12 and include tests where possible.
 
 ## Credits
-- Laravel, Breeze, Socialite teams and contributors.
+
+-   Laravel, Breeze, Socialite teams and contributors.
 
 ---
 
 **Happy building!** If you’d like, we can refactor route closures into a dedicated `SocialAuthController` and add a small dashboard to display provider data.
 
-"# laravel-g-oauth" 
+"# laravel-g-oauth"
